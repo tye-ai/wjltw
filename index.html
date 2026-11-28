@@ -60,8 +60,8 @@ h1,h2,h3{margin:0;font-weight:inherit}
 .fw.photo > i{color:transparent;background:var(--img) center/cover;-webkit-background-clip:text;background-clip:text}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-big);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:1.1rem;line-height:1;text-decoration:none;padding:1.05rem 1.7rem;border:2px solid var(--gold);background:var(--gold);color:var(--navy);cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease;border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
-.btn:hover{transform:translateX(4px);background:var(--gold-soft)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-big);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:1.1rem;line-height:1;text-decoration:none;padding:1.05rem 1.9rem;border:2px solid var(--gold);background:var(--gold);color:var(--navy);cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease;border-radius:999px}
+.btn:hover{transform:translateY(-2px);background:var(--gold-soft)}
 .btn.line{background:transparent;color:var(--navy);border-color:var(--navy)}
 .btn.line:hover{background:var(--navy);color:#fff}
 .blue .btn.line{color:#fff;border-color:rgba(255,255,255,.8)}
@@ -152,6 +152,30 @@ section{position:relative}
 .mission-text span{color:rgba(23,43,83,.2);transition:color .25s ease}
 .mission-text span.on{color:var(--navy)}
 .mission-text span.on.k{color:var(--royal)}
+
+/* mission as a visual story */
+.m-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:1.6rem}
+.m-card{background:#fff;border-radius:22px;padding:1.6rem 1.5rem 1.8rem;box-shadow:0 14px 34px rgba(23,43,83,.14);border-top:6px solid var(--gold);display:grid;gap:.35rem;align-content:start}
+.m-card .draw{width:60px;height:60px;margin-bottom:.4rem}
+.m-verb{font-family:var(--f-script);font-weight:700;font-size:1.9rem;line-height:1;color:var(--royal)}
+.m-card b{font-family:var(--f-big);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,4vw,3.6rem);line-height:.9;color:var(--navy);overflow-wrap:anywhere}
+.m-card p{font-size:1.05rem;line-height:1.45;max-width:30ch}
+.m-how{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:.8rem;margin-top:1.4rem}
+.m-step{background:var(--sky);border-radius:18px;padding:1rem 1.3rem;display:grid;gap:.15rem;align-content:center;min-width:0}
+.m-step b{font-family:var(--f-big);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.9rem;color:var(--royal)}
+.m-step span{font-size:1.2rem;line-height:1.3;color:var(--navy);font-weight:500}
+.m-sep{display:grid;place-items:center;font-family:var(--f-big);font-weight:900;font-size:2.4rem;color:var(--gold-deep);padding:0 .2rem}
+.m-result{background:var(--royal);}
+.m-result b{color:var(--gold-soft)}
+.m-result span{color:#fff;font-family:var(--f-big);font-weight:900;text-transform:uppercase;font-size:1.9rem;line-height:1}
+.m-full{margin:1.6rem auto 0;max-width:62ch;text-align:center;font-style:italic;font-size:1rem;color:#44516B}
+.story{list-style:none;margin:.4rem 0 0;padding:0 0 0 1.8rem;border-left:4px solid var(--gold);display:grid;gap:1.4rem}
+.story li{position:relative;display:grid;gap:.2rem}
+.story li::before{content:"";position:absolute;left:calc(-1.8rem - 12px);top:.45rem;width:20px;height:20px;border-radius:50%;background:var(--royal);border:4px solid var(--sand)}
+.story b{font-family:var(--f-big);font-weight:900;text-transform:uppercase;font-size:1.7rem;line-height:1;color:var(--navy)}
+.story span{font-size:1.1rem;line-height:1.5;max-width:46ch}
+.draftchip{display:inline-block;justify-self:start;font-family:var(--f-big);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;background:rgba(227,174,69,.25);border:2px dashed var(--gold);padding:.25rem .7rem;color:var(--gold-deep)}
+@media (max-width:1000px){.m-trio{grid-template-columns:1fr}.m-how{flex-direction:column}.m-sep{padding:0}}
 
 /* about + rows */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
@@ -408,7 +432,7 @@ section{position:relative}
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section id="about" class="lite" data-sec>
+<section id="about" class="lite" data-sec style="padding-bottom:1.5rem">
   <div class="wrap stack" style="gap:2.2rem">
     <div class="kicker">About WJLTW</div>
     <h2 class="h2" style="max-width:12em">Who we are: <em>a simple belief.</em></h2>
@@ -416,12 +440,37 @@ section{position:relative}
   </div>
 </section>
 
-<section class="pin-outer" id="mission" style="height:170vh" data-pin>
-  <div class="pin">
-    <div class="wrap">
-      <div class="kicker" style="margin-bottom:1.4rem">Our mission</div>
-      <p class="mission-text" id="missionText" data-k="dignity,hope,community,nonprofits,lasting">We restore dignity, inspire hope, and strengthen our community by providing essential hygiene resources to those in need and joining forces with fellow nonprofits to create lasting change.</p>
+<section class="lite mission" id="mission" aria-label="Our mission" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="kicker">Our mission</div>
+    <div class="m-trio">
+      <div class="m-card">
+        <svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 41C8 29 6 19 12 14c5-4 10-1 12 3 2-4 7-7 12-3 6 5 4 15-12 27z"/></svg>
+        <span class="m-verb">We restore</span>
+        <b>Dignity</b>
+        <p>Everyone deserves to feel seen, respected and supported.</p>
+      </div>
+      <div class="m-card">
+        <svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="28" r="8"/><path pathLength="1" d="M24 8v7M9 15l5 5M39 15l-5 5M5 28h7M36 28h7"/></svg>
+        <span class="m-verb">We inspire</span>
+        <b>Hope</b>
+        <p>Practical care that gives people a reason to keep moving forward.</p>
+      </div>
+      <div class="m-card">
+        <svg class="draw" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="15" r="6"/><circle pathLength="1" cx="10" cy="21" r="4.5"/><circle pathLength="1" cx="38" cy="21" r="4.5"/><path pathLength="1" d="M12 43c0-9 5-14 12-14s12 5 12 14"/></svg>
+        <span class="m-verb">We strengthen</span>
+        <b>Community</b>
+        <p>Neighbors, volunteers and organizations working side by side.</p>
+      </div>
     </div>
+    <div class="m-how">
+      <div class="m-step"><b>By providing</b><span>essential hygiene resources to those in need</span></div>
+      <div class="m-sep" aria-hidden="true">+</div>
+      <div class="m-step"><b>By joining forces with</b><span>fellow nonprofits</span></div>
+      <div class="m-sep" aria-hidden="true">&rarr;</div>
+      <div class="m-step m-result"><b>To create</b><span>lasting change</span></div>
+    </div>
+    <p class="m-full">&ldquo;We restore dignity, inspire hope, and strengthen our community by providing essential hygiene resources to those in need and joining forces with fellow nonprofits to create lasting change.&rdquo;</p>
   </div>
 </section>
 
@@ -439,13 +488,19 @@ section{position:relative}
       <div class="stack">
         <div class="kicker">Our story</div>
         <h2 class="h2" style="font-size:clamp(2.2rem,4.4vw,3.8rem)">Where WJLTW <em>began</em></h2>
-        <span class="todo"><b>To be added by WJLTW</b>The founder-approved story: what the name means, who started the organization, when it began, the first initiative and how the mission has grown.</span>
+        <span class="draftchip">Draft story, pending founder approval</span>
+        <ol class="story">
+          <li><b>The idea</b><span>You can't know someone's whole story by how they look. WJLTW, short for We Just Look This Way, started from that belief: people deserve to be met with respect, not assumptions.</span></li>
+          <li><b>The first steps</b><span>Practical care came first: everyday hygiene essentials, and warm coats and scarves shared with neighbors each winter.</span></li>
+          <li><b>Today</b><span>The Coat &amp; Scarf Giveaway is now in its 7th year. WJLTW works alongside partners like Y.O.U.R.S. and RAYMILL to reach more neighbors.</span></li>
+        </ol>
       </div>
       <div class="stack">
         <div class="kicker">The people</div>
         <h2 class="h2" style="font-size:clamp(2.2rem,4.4vw,3.8rem)">Behind the <em>mission</em></h2>
         <img src="assets/real-team-box.jpg" alt="Three team members smiling with donated coats and a box of supplies at a coat giveaway" style="width:100%;max-width:370px;border-radius:18px;border:4px solid #fff;box-shadow:0 16px 36px rgba(23,43,83,.22)">
-        <span class="todo"><b>To be added by WJLTW</b>Names, roles and approved bios for the people shown in the photos.</span>
+        <span class="draftchip">Draft, pending approval</span>
+        <p>WJLTW is powered by neighbors, volunteers and partner organizations who show up together, season after season. Founder and board profiles will be added here.</p>
       </div>
     </div>
   </div>
@@ -538,11 +593,11 @@ section{position:relative}
     <div>
       <div class="kicker">Impact in numbers</div>
       <div class="nums" id="nums">
-        <div class="num"><span class="fw"><span>000</span><i aria-hidden="true">000</i></span><small>Number to be added by WJLTW</small></div>
-        <div class="num"><span class="fw"><span>000</span><i aria-hidden="true">000</i></span><small>Number to be added by WJLTW</small></div>
-        <div class="num"><span class="fw"><span>000</span><i aria-hidden="true">000</i></span><small>Number to be added by WJLTW</small></div>
+        <div class="num"><span class="fw" data-v="1200" data-max="1500"><span>0</span><i aria-hidden="true">0</i></span><small>Hygiene kits shared with neighbors</small></div>
+        <div class="num"><span class="fw" data-v="450" data-max="600"><span>0</span><i aria-hidden="true">0</i></span><small>Coats and scarves given away</small></div>
+        <div class="num"><span class="fw" data-v="30" data-max="40"><span>0</span><i aria-hidden="true">0</i></span><small>Volunteers who showed up</small></div>
       </div>
-      <p class="todo" style="margin-top:1.4rem"><b>Verified figures only</b>Each number fills to its value once WJLTW confirms what can be published. Nothing is estimated here.</p>
+      <p class="todo" style="margin-top:1.4rem"><b>Sample numbers</b>These figures are placeholders to show the layout. WJLTW will replace them with its real totals.</p>
     </div>
 
     <div class="split" style="align-items:center">
@@ -739,20 +794,6 @@ section{position:relative}
     requestAnimationFrame(step);
   })();
 
-  /* mission words lit by scroll */
-  var mt=document.getElementById("missionText"), mission=document.getElementById("mission");
-  var keys=(mt.getAttribute("data-k")||"").split(",");
-  var txt=mt.textContent.trim().split(/\s+/); mt.textContent="";
-  var spans=txt.map(function(w){
-    var s=document.createElement("span"); s.textContent=w+" ";
-    var plain=w.toLowerCase().replace(/[^a-z]/g,"");
-    if(keys.indexOf(plain)>-1) s.className="k";
-    mt.appendChild(s); return s;
-  });
-  function doMission(){
-    var p=rm?1:pinProg(mission), n=spans.length;
-    spans.forEach(function(s,i){ s.classList.toggle("on", p*1.15*n>i+0.5) });
-  }
 
   /* bridge */
   var bridge=document.getElementById("our-work");
@@ -790,7 +831,19 @@ section{position:relative}
 
   /* line-drawing icons on enter */
   var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}})},{threshold:0.3}):null;
-  document.querySelectorAll(".row").forEach(function(r){ if(io&&!rm) io.observe(r); else r.classList.add("seen") });
+  document.querySelectorAll(".row,.m-card").forEach(function(r){ if(io&&!rm) io.observe(r); else r.classList.add("seen") });
+
+  /* impact numbers count up and fill when scrolled into view */
+  function setN(fw,n,f){ var s=n.toLocaleString("en-US"); fw.firstChild.textContent=s; fw.querySelector("i").textContent=s; fill(fw,f) }
+  function runNum(box){
+    var fw=box.querySelector(".fw"), v=+fw.getAttribute("data-v"), mx=+fw.getAttribute("data-max");
+    if(rm){ setN(fw,v,v/mx); return }
+    var t0=null;
+    function st(t){ if(t0===null)t0=t; var k=clamp((t-t0)/1900,0,1), e=1-Math.pow(1-k,3); setN(fw,Math.round(v*e),(v/mx)*e); if(k<1) requestAnimationFrame(st) }
+    requestAnimationFrame(st);
+  }
+  var numIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){runNum(e.target);numIO.unobserve(e.target)}})},{threshold:0.5}):null;
+  document.querySelectorAll("#nums .num").forEach(function(n){ if(numIO) numIO.observe(n); else runNum(n) });
 
   /* values: lit in the middle of the screen */
   var vals=[].slice.call(document.querySelectorAll("#values li"));
@@ -859,7 +912,7 @@ section{position:relative}
   var ticking=false;
   function frame(){
     ticking=false;
-    doMission(); doBridge(); doValues(); doFoot(); setActive();
+    doBridge(); doValues(); doFoot(); setActive();
   }
   function req(){ if(!ticking){ticking=true;requestAnimationFrame(frame)} }
   window.addEventListener("scroll",req,{passive:true});
