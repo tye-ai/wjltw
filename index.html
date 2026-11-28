@@ -72,7 +72,7 @@ h1,h2,h3{margin:0;font-weight:inherit}
 .head{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:4px solid var(--gold)}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.45rem}
 .brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--navy)}
-.brand svg{width:66px;height:auto;aspect-ratio:1136/680;display:block}
+.brand-logo{height:76px;width:auto;aspect-ratio:1336/995;display:block}
 .brand b{display:block;font-family:var(--f-big);font-weight:900;font-size:1.9rem;line-height:.9;letter-spacing:.04em}
 .brand i{display:block;font-family:var(--f-big);font-style:normal;font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
 .nav{display:flex;align-items:center;gap:.2rem}
@@ -290,9 +290,7 @@ section{position:relative}
   .col{min-height:230px}
   .count{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-grid{grid-template-columns:1fr}
-  .brand svg{width:54px}
-  .brand b{font-size:1.6rem}
-  .brand i{display:none}
+  .brand-logo{height:62px}
   .hero{padding-block:7rem 6rem}
   .form{padding:1.4rem}
 }
@@ -321,8 +319,7 @@ section{position:relative}
 <header class="head" id="head">
   <div class="wrap head-in">
     <a class="brand" href="#home" data-go="home" aria-label="WJLTW, We Just Look This Way. Back to top">
-      <svg viewBox="200 15 1136 680" aria-hidden="true"><use href="#wjltw"/></svg>
-      <span><b>WJLTW</b><i>We just look this way</i></span>
+      <svg class="brand-logo" viewBox="100 15 1336 995" aria-hidden="true"><use href="#wjltw"/></svg>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
@@ -398,6 +395,18 @@ section{position:relative}
   </div>
 </section>
 
+<!-- real people, high on the page -->
+<section class="lite" aria-label="The WJLTW team">
+  <div class="wrap stack" style="justify-items:center;text-align:center;gap:1.4rem">
+    <div class="kicker">The people</div>
+    <h2 class="h2" style="max-width:14em">Neighbors <em>showing up</em> for neighbors</h2>
+    <figure style="margin:0;display:grid;gap:.8rem;justify-items:center">
+      <img src="assets/real-team-strip.jpg" alt="Six smiling people holding up winter coats in front of a fireplace backdrop" style="width:100%;max-width:820px;border-radius:22px;box-shadow:0 22px 46px rgba(23,43,83,.25);border:4px solid #fff">
+      <figcaption style="font-size:.98rem;color:#44516B">Photo from the 7th Annual Coat &amp; Scarf Giveaway flyer. Names and year to be added.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ============ ABOUT ============ -->
 <section id="about" class="lite" data-sec>
   <div class="wrap stack" style="gap:2.2rem">
@@ -435,6 +444,7 @@ section{position:relative}
       <div class="stack">
         <div class="kicker">The people</div>
         <h2 class="h2" style="font-size:clamp(2.2rem,4.4vw,3.8rem)">Behind the <em>mission</em></h2>
+        <img src="assets/real-team-box.jpg" alt="Three team members smiling with donated coats and a box of supplies at a coat giveaway" style="width:100%;max-width:370px;border-radius:18px;border:4px solid #fff;box-shadow:0 16px 36px rgba(23,43,83,.22)">
         <span class="todo"><b>To be added by WJLTW</b>Names, roles and approved bios for the people shown in the photos.</span>
       </div>
     </div>
